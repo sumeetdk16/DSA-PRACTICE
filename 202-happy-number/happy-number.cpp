@@ -3,7 +3,7 @@ public:
     int digitSqSum(int n){
         int sum=0;
         while(n>0){
-            sum=sum+((n%10)*(n%10));
+            sum=sum+((n%10)*(n%10));//adding sq of digits
             n=n/10;
         }
         return sum;
