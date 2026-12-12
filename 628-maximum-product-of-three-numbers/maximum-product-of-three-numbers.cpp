@@ -4,11 +4,33 @@ public:
 
         int n = nums.size();
 
-        sort(nums.begin(), nums.end());
+        int first_max = INT_MIN, second_max = INT_MIN, third_max = INT_MIN;
+        int first_min = INT_MAX, second_min = INT_MAX;
 
-        int maxi1 = nums[n - 1] * nums[n - 2] * nums[n - 3]; // max 1 *max2*max3
-        int maxi2 = nums[0] * nums[1] * nums[n - 1];         // min1*min2*max1
+        for (int i = 0; i < nums.size(); i++) {
+            // Calculating first_max, second_max, and third_max
+            if (first_max <= nums[i]) {
+                third_max = second_max;
+                second_max = first_max;
+                first_max = nums[i];
+            } else if (second_max <= nums[i]) {
+                third_max = second_max;
+                second_max = nums[i];
+            } else if (third_max <= nums[i]) {
+                third_max = nums[i];
+            }
 
-        return max(maxi1, maxi2);
+            // Calculating the first_min, second_min
+            if (first_min >= nums[i]) {
+                second_min = first_min;
+                first_min = nums[i];
+            } else if (second_min >= nums[i]) {
+                second_min = nums[i];
+            }
+        }
+        int maxi = max(first_max * second_max * third_max,
+                       first_min * second_min * first_max);
+
+        return maxi;
     }
 };
