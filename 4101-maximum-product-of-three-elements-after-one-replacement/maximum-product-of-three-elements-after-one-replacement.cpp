@@ -13,6 +13,6 @@ public:
                 maxi2 = abs(nums[i]);
             }
         }
-        return maxi1 * maxi2 * pow(10, 5);
+        return maxi1 * maxi2 * 1e5;
     }
 };
