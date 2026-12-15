@@ -1,4 +1,3 @@
-//C++ Code
 /*
 // Definition for a Node.
 class Node {
@@ -20,22 +19,26 @@ public:
 */
 
 class Solution {
-    vector<int> res;
-    void postOrder(Node* root) {
-        if (!root)
-            return;
+public:
+
+    void solve(Node* &root, vector<int> &ans) {
+        // bc
+        if (!root) return;
+
+        // left to right call for children
         for (auto child : root->children) {
-            postOrder(child);
-            res.push_back(child->val);
+            solve(child, ans);
         }
+
+        // store val
+        ans.push_back(root->val);
     }
 
-public:
     vector<int> postorder(Node* root) {
-        if (!root)
-            return {};
-        postOrder(root);
-        res.push_back(root->val);
-        return res;
+        vector<int> ans;
+
+        solve(root, ans);
+
+        return ans;
     }
 };
