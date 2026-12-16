@@ -8,12 +8,14 @@ public:
         int j = 1;
 
         while (i < n) {
-            evensum += nums[i] - '0';
-            i += 2;
-        }
-        while (j < n) {
-            oddsum += nums[j] - '0';
+
+            if (i < n)
+                evensum += nums[i] - '0';
+            if (j < n)
+                oddsum += nums[j] - '0';
+                
             j += 2;
+            i += 2;
         }
 
         return evensum == oddsum;
