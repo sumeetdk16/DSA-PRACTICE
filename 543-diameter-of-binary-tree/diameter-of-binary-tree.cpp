@@ -12,20 +12,20 @@
  */
 class Solution {
 public:
-    int maxi=0;
-    int heightofbt(TreeNode* root) {
+    int heightofbt(TreeNode* root,int &maxi) {
         if (root == nullptr)
             return 0;
 
-        int lh = heightofbt(root->left);
-        int rh = heightofbt(root->right);
+        int lh = heightofbt(root->left,maxi);
+        int rh = heightofbt(root->right,maxi);
 
         maxi=max(maxi,lh+rh);
         return 1+max(lh,rh);
     }
     int diameterOfBinaryTree(TreeNode* root) {
 
-        heightofbt(root);
+            int maxi=0;
+        heightofbt(root,maxi);
         return maxi;
     }
 };
