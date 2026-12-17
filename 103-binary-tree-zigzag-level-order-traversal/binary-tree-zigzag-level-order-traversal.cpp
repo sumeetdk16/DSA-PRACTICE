@@ -21,21 +21,22 @@ public:
         queue<TreeNode*> q;
         q.push(root);
         bool flag = 1;
+
         while (!q.empty()) {
             int size = q.size();
-            vector<int> lvl(size);
+            vector<int> lvl(size,0);
 
             for (int i = 0; i < size; i++) {
                 TreeNode* node = q.front();
                 q.pop();
 
-                if (flag)
-                    lvl[i] = node->val;
-                else
-                    lvl[size - i - 1] = node->val;
+                // if (flag)
+                //     lvl[i] = node->val;
+                // else
+                //     lvl[size - i - 1] = node->val;
 
-                // int indx = (flag) ? i : (size - i - 1);
-                // lvl[indx]=node->val;
+                int indx = (flag) ? i : (size - i - 1);
+                lvl[indx]=node->val;
 
                 if (node->left)
                     q.push(node->left);
