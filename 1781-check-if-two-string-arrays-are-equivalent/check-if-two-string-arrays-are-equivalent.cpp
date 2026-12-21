@@ -1,19 +1,9 @@
 class Solution {
 public:
     bool arrayStringsAreEqual(vector<string>& word1, vector<string>& word2) {
+        string w1 = accumulate(word1.begin(), word1.end(), string(""));
+        string w2 = accumulate(word2.begin(), word2.end(), string(""));
 
-        int n1 = word1.size(), n2 = word2.size();
-
-        string str1, str2;
-
-        for (string word : word1) {
-            str1 += word;
-        }
-
-        for (string word : word2) {
-            str2 += word;
-        }
-
-        return str1 == str2;
+        return w1 == w2;
     }
 };
