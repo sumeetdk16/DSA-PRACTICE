@@ -34,8 +34,8 @@ public:
 
     TreeNode* buildTree(vector<int>& inorder, vector<int>& postorder) {
 
-        // if (inorder.size() != postorder.size())
-        //     return nullptr;
+        if (inorder.size() != postorder.size())
+            return nullptr;
 
         map<int, int> mpp;
         for (int i = 0; i < inorder.size(); i++)
