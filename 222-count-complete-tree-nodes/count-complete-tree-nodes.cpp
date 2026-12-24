@@ -10,11 +10,11 @@
  * right(right) {}
  * };
  */
+
 class Solution {
 public:
     int lefth(TreeNode* node) {
         int hgt = 0;
-
         while (node) {
             hgt++;
             node = node->left;
@@ -23,7 +23,6 @@ public:
     };
     int righth(TreeNode* node) {
         int hgt = 0;
-
         while (node) {
             hgt++;
             node = node->right;
@@ -34,7 +33,7 @@ public:
 
         if (root == nullptr)
             return 0;
-
+            
         int lh = lefth(root);
         int rh = righth(root);
 
