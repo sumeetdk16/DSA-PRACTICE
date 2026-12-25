@@ -14,32 +14,34 @@ class Solution {
 public:
     vector<int> inorderTraversal(TreeNode* root) {
 
+        if(root==nullptr) return {};
+
         vector<int> ans;
-        if (root == nullptr)
-            return ans;
 
-        stack<TreeNode*> st;
-        TreeNode* node = root;
+        TreeNode* curr = root;
 
-        while (1) {
+        while (curr) {
+            if (curr->left == nullptr) {
+                ans.push_back(curr->val);
+                curr = curr->right;
+            } else {
+                TreeNode* tmp = curr->left;
+                while (tmp->right && tmp->right != curr) {
+                    tmp = tmp->right;
+                }
 
-            if (node != nullptr) // push n move left
-            {
-                st.push(node);
-                node = node->left;
-            } else // print n move right
-            {
-                if (st.empty())
-                    break; // completed
-
-                node = st.top();
-                st.pop();
-                ans.push_back(node->val);
-                node = node->right;
+                if (tmp->right == nullptr) // asign thread
+                {
+                    tmp->right = curr;
+                    curr = curr->left;
+                } else {
+                    tmp->right=nullptr;
+                    ans.push_back(curr->val);
+                    curr=curr->right;
+                }
             }
-
-
         }
+
         return ans;
     }
 };
