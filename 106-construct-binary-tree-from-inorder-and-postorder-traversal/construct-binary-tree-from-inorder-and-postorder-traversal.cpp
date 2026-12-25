@@ -14,20 +14,20 @@ class Solution {
 public:
     TreeNode* build(vector<int>& inorder, int instart, int inend,
                     vector<int>& postorder, int pstart, int pend,
-                    map<int, int>& inmap) {
+                    unordered_map<int, int>& mpp) {
 
         if (instart > inend || pstart > pend)
             return nullptr;
 
         TreeNode* root = new TreeNode(postorder[pend]);
 
-        int inroot = inmap[root->val];
+        int inroot = mpp[root->val];
         int numsleft = inroot - instart;
 
         root->left = build(inorder, instart, inroot - 1, postorder, pstart,
-                           pstart + numsleft - 1, inmap);
+                           pstart + numsleft - 1, mpp);
         root->right = build(inorder, inroot + 1, inend, postorder,
-                            pstart + numsleft, pend - 1, inmap);
+                            pstart + numsleft, pend - 1, mpp);
 
         return root;
     }
@@ -37,13 +37,12 @@ public:
         if (inorder.size() != postorder.size())
             return nullptr;
 
-        map<int, int> mpp;
+        unordered_map<int, int> mpp;
         for (int i = 0; i < inorder.size(); i++)
             mpp[inorder[i]] = i;
 
         TreeNode* root = build(inorder, 0, inorder.size() - 1, postorder, 0,
                                postorder.size() - 1, mpp);
-
         return root;
     }
 };
