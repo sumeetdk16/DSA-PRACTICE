@@ -2,13 +2,17 @@ class Solution {
 public:
     vector<int> twoSum(vector<int>& nums, int tg) {
         int n = nums.size();
+        map<int,int>mpp;
+        for(int i=0;i<n;i++)
+        {
+            int sum=nums[i];
+            int rem=tg-sum;
+            if(mpp.find(rem)!=mpp.end()) return {mpp[rem],i};
 
-        for (int i = 0; i < n; i++) {
-            for (int j = i + 1; j < n; j++) {
-                if ((nums[i] + nums[j]) == tg)
-                    return {i, j};
-            }
+            mpp[sum]=i;
         }
-        return {-1, -1};
+        return {-1,-1};
+
+
     }
 };
